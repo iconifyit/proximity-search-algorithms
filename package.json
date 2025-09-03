@@ -1,0 +1,20 @@
+{
+    "name": "proximity-search-algorithms",
+    "version": "1.0.0",
+    "description": "Different algorthms for finding nearest neighbors to latitude/longitude points.",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "kdtree": "node src/kd-tree-search.js",
+        "geohash": "node src/geohash-search.js",
+        "quadtree": "node src/quad-tree-search.js",
+        "delaunay": "node src/delaunay-triangulation-search.js"
+    },
+    "author": "scott <scott@atomiclotus.net>",
+    "license": "MIT",
+    "dependencies": {
+        "@kninnug/containing-triangle": "^2.0.0",
+        "delaunator": "^5.0.1",
+        "ngeohash": "^0.6.3"
+    }
+}
