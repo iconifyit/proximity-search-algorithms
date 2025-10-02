@@ -102,10 +102,10 @@ class QuadTreeNode {
      */
     intersectsCircle(center, radius) {
         const { x, y, w, h } = this.boundary;
-        const xDist = Math.abs(center.x - x);
+        const xDist = Math.abs(center.x - x);                                                                                                                                                                                                                                                  
         const yDist = Math.abs(center.y - y);
 
-        const edges = (xDist - w) ** 2 + (yDist - h) ** 2;
+                                                                                                                                                                                                                                                                                 const edges = (xDist - w) ** 2 + (yDist - h) ** 2;
         if (xDist > radius + w || yDist > radius + h) return false;
         if (xDist <= w || yDist <= h) return true;
 
@@ -183,15 +183,16 @@ const estimateService = (target, known) => {
 // =============================================================
 // Example usage
 // =============================================================
+(async () => {
+    const known = [
+        { lat: 38.9005, lon: -77.0405, hasService: 1 },
+        { lat: 38.8992, lon: -77.0399, hasService: 0 },
+        { lat: 38.8997, lon: -77.0388, hasService: 1 },
+        { lat: 38.9010, lon: -77.0410, hasService: 1 },
+        { lat: 38.9020, lon: -77.0450, hasService: 0 }
+    ];
 
-const known = [
-    { lat: 38.9005, lon: -77.0405, hasService: 1 },
-    { lat: 38.8992, lon: -77.0399, hasService: 0 },
-    { lat: 38.8997, lon: -77.0388, hasService: 1 },
-    { lat: 38.9010, lon: -77.0410, hasService: 1 },
-    { lat: 38.9020, lon: -77.0450, hasService: 0 }
-];
+    const target = { lat: 38.9000, lon: -77.0400 };
 
-const target = { lat: 38.9000, lon: -77.0400 };
-
-console.log(estimateService(target, known));
+    console.log(estimateService(target, known));
+})();

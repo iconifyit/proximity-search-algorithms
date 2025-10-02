@@ -33,9 +33,6 @@ const haversine = (a, b) => {
 
     return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
 };
-// =============================================================
-// Find k nearest neighbors using the KNN algorithm
-// =============================================================
 
 /**
  * Search for k nearest neighbors
@@ -89,14 +86,17 @@ const estimateService = (target, known, k = 3) => {
 // Example usage
 // =============================================================
 
-const knownPoints = [
-    { lat: 38.8992, lon: -77.0399, hasService: 0 }, // 18th & N St NW
-    { lat: 38.8997, lon: -77.0388, hasService: 1 }, // 18th & M St NW
-    { lat: 38.9010, lon: -77.0410, hasService: 1 }  // 20th & O St NW
-];
+(async () => {
+    const knownPoints = [
+        { lat: 38.8992, lon: -77.0399, hasService: 0 },  // 18th & N St NW
+        { lat: 38.8997, lon: -77.0388, hasService: 1 },  // 18th & M St NW
+        { lat: 38.9010, lon: -77.0410, hasService: 1 },  // 20th & O St NW
+        { lat: 38.9005, lon: -77.0405, hasService: 1 }   // 19th & O St NW
+    ];
 
-// New address - Central Dupont Circle area
-const newAddress = { lat: 38.9000, lon: -77.0400 }; 
+    // New address - Central Dupont Circle area
+    const newAddress = { lat: 38.9000, lon: -77.0400 }; 
+    const result = estimateService(newAddress, knownPoints, 3);
 
-const result = estimateService(newAddress, knownPoints, 3);
-console.log(result);
+    console.log(result);
+})();

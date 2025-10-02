@@ -8,7 +8,6 @@
  * @property {number} lon         - Longitude
  * @property {number} hasService  - 1 if service is available, 0 if not
  */
-
 class KDNode {
     constructor(point, axis, left = null, right = null) {
         this.point  = point;
@@ -165,16 +164,17 @@ const estimateService = (tree, target, k = 3) => {
 // Example Usage
 // =============================================================
 
-const known = [
-    { lat: 38.9005, lon: -77.0405, hasService: 1 },
-    { lat: 38.8992, lon: -77.0399, hasService: 0 },
-    { lat: 38.8997, lon: -77.0388, hasService: 1 },
-    { lat: 38.9010, lon: -77.0410, hasService: 1 },
-    { lat: 38.9020, lon: -77.0450, hasService: 0 }
-];
+(async () => {
+    const known = [
+        { lat: 38.9005, lon: -77.0405, hasService: 1 },
+        { lat: 38.8992, lon: -77.0399, hasService: 0 },
+        { lat: 38.8997, lon: -77.0388, hasService: 1 },
+        { lat: 38.9010, lon: -77.0410, hasService: 1 },
+        { lat: 38.9020, lon: -77.0450, hasService: 0 }
+    ];
 
-const target = { lat: 38.9000, lon: -77.0400 };
+    const target = { lat: 38.9000, lon: -77.0400 };
+    const tree = buildKDTree(known);
 
-const tree = buildKDTree(known);
-
-console.log(estimateService(tree, target, 3));
+    console.log(estimateService(tree, target, 3));
+})();

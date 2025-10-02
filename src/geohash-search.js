@@ -129,18 +129,19 @@ const estimateService = (index, target, k = 3, precision = 6) => {
 };
 
 // =============================================================
-// Example Usage
+    // Example Usage
 // =============================================================
+(async () => {
+    const known = [
+        { lat: 38.9005, lon: -77.0405, hasService: 1 },
+        { lat: 38.8992, lon: -77.0399, hasService: 0 },
+        { lat: 38.8997, lon: -77.0388, hasService: 1 },
+        { lat: 38.9010, lon: -77.0410, hasService: 1 },
+        { lat: 38.9020, lon: -77.0450, hasService: 0 }
+    ];
 
-const known = [
-    { lat: 38.9005, lon: -77.0405, hasService: 1 },
-    { lat: 38.8992, lon: -77.0399, hasService: 0 },
-    { lat: 38.8997, lon: -77.0388, hasService: 1 },
-    { lat: 38.9010, lon: -77.0410, hasService: 1 },
-    { lat: 38.9020, lon: -77.0450, hasService: 0 }
-];
-
-const target = { lat: 38.9000, lon: -77.0400 };
-
-const index = buildGeohashIndex(known);
-console.log(estimateService(index, target, 3, 6));
+    const target = { lat: 38.9000, lon: -77.0400 };
+    const index = buildGeohashIndex(known);
+    
+    console.log(estimateService(index, target, 3, 6));
+})();
